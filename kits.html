@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наборы — ШУМ!
+</title><meta name="description" content="Прогулочный комплект и комплект для дома с выбором цвета, размера и общей стоимостью."><meta property="og:title" content="Наборы — ШУМ!"><meta property="og:description" content="Прогулочный комплект и комплект для дома с выбором цвета, размера и общей стоимостью."><meta property="og:image" content="https://damirsaxapo.github.io/shum-pet-store/assets/hero.webp"><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer>
+</script>
+</head>
+<body id="top" data-page="kits"><a class="skip" href="#main">К содержанию</a>
+<header class="site-header"><div class="wrap mast"><a class="brand" href="index.html" aria-label="ШУМ!, в начало"><span class="symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="5" cy="10" rx="2" ry="3" transform="rotate(-25 5 10)"/><ellipse cx="10" cy="6" rx="2" ry="3"/><ellipse cx="16" cy="6.5" rx="2" ry="3" transform="rotate(18 16 6.5)"/><ellipse cx="20" cy="11" rx="2" ry="3" transform="rotate(26 20 11)"/><path d="M6 17c0-3 3-6 6-6 2 0 4 2 6 5 2 4-1 6-4 4-1-.5-2-.5-3 0-3 2-6 1-5-3z"/></svg></span>ШУМ!</a>
+<nav aria-label="Разделы"><a href="catalog.html">Каталог</a><a href="kits.html" aria-current="page">Наборы</a><a href="guide.html">Гид по выбору</a><a href="delivery.html">Доставка</a>
+</nav><div class="mast-actions"><details class="mobile-nav"><summary>Меню</summary><div><a href="catalog.html">Каталог</a><a href="kits.html" aria-current="page">Наборы</a><a href="guide.html">Гид по выбору</a><a href="delivery.html">Доставка</a></div></details><button class="cart-button" id="cart-open" aria-label="Открыть корзину"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg> <span class="cart-word">Корзина</span> <span id="counter">0</span></button></div></div>
+</header>
+<main id="main"><div class="wrap crumbs"><a href="index.html">Главная</a><span>/</span><span>Наборы</span></div>
+<section class="kit-section" id="kits"><div class="wrap">
+    <div class="kit-heading"><h1>Собери свой набор<span>.</span></h1><p>Выберите вещи для прогулки или дома и подберите цвет каждой.</p></div>
+    <div class="kit-layout"><div class="kit-preview"><div id="kit-scene"></div></div>
+    <div class="kit-controls"><div class="kit-tabs" role="group" aria-label="Тип набора"><button data-kit="walk" aria-pressed="true">На прогулку</button><button data-kit="home" aria-pressed="false">Для дома</button></div>
+    <div id="kit-parts"></div><div class="kit-footer"><div><small>За весь набор</small><strong id="kit-total" aria-live="polite"></strong></div><button class="cta" id="add-kit">Набор в корзину</button></div><p id="kit-error" role="status"></p></div></div>
+  </div>
+</section>
+<section class="wrap chapter"><h2>Подобрать размер</h2><div class="tile-grid"><a class="photo-tile" href="walk-guide.html"><img class="" loading="lazy" decoding="async" src="assets/street.webp" alt="Прогулка на поводке"><div><h3>Перед выходом</h3><p>Как выбрать длину поводка и что взять с собой.</p></div></a><a class="photo-tile" href="rest-guide.html"><img class="" loading="lazy" decoding="async" src="assets/nest.webp" alt="Кошка в лежанке"><div><h3>Уголок для сна</h3><p>Внутренний диаметр, высота бортика и место в комнате.</p></div></a></div>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><div><a class="brand" href="index.html" aria-label="ШУМ!, в начало"><span class="symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="5" cy="10" rx="2" ry="3" transform="rotate(-25 5 10)"/><ellipse cx="10" cy="6" rx="2" ry="3"/><ellipse cx="16" cy="6.5" rx="2" ry="3" transform="rotate(18 16 6.5)"/><ellipse cx="20" cy="11" rx="2" ry="3" transform="rotate(26 20 11)"/><path d="M6 17c0-3 3-6 6-6 2 0 4 2 6 5 2 4-1 6-4 4-1-.5-2-.5-3 0-3 2-6 1-5-3z"/></svg></span>ШУМ!</a><p>Вещи для собак и кошек</p></div><div class="footer-nav"><a href="catalog.html">Каталог</a><a href="kits.html" aria-current="page">Наборы</a><a href="guide.html">Гид по выбору</a><a href="delivery.html">Доставка</a><a href="about.html">О магазине</a></div><small>Демонстрационный проект</small></div>
+</footer>
+<dialog id="cart-modal" aria-labelledby="cart-title"><div class="cart-header"><h2 id="cart-title">Корзина<span>.</span></h2><button class="close" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><div id="cart-content"></div>
+</dialog><div class="toast" id="toast" role="status"></div>
+
+</body></html>

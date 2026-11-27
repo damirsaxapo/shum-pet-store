@@ -1,28 +1,189 @@
 'use strict';
 const products = [
-  {id:'lead', name:'Поводок «Виток»', pet:'Собакам', activity:'walk', group:'Прогулка', colors:['Кобальт','Мандарин'],
-    description:'Плетёный нейлоновый поводок с металлическим карабином и мягкой петлёй для руки.',
-    sizes:[{label:'1,8 м',price:2490,detail:'Длина 1,8 м для городских прогулок.'},{label:'3 м',price:2890,detail:'Длина 3 м для прогулок с большим запасом свободы.'}]},
-  {id:'toy', name:'Игрушка «Узел»', pet:'Собакам', activity:'play', group:'Игра', colors:['Лайм','Фиолет'],
-    description:'Две петли для перетягивания и плотный центральный узел. Материал — плетёный хлопок.',
-    sizes:[{label:'24 см',price:890,detail:'Длина от петли до петли — 24 см.'},{label:'32 см',price:1090,detail:'Длина от петли до петли — 32 см.'}]},
-  {id:'bed', name:'Лежанка «Облако»', pet:'Собакам и кошкам', activity:'rest', group:'Сон', colors:['Сирень','Шалфей'],
-    description:'Круглая вельветовая лежанка с мягким высоким бортиком. Сравните внутреннее место с тем, сколько занимает спящий питомец.',
-    sizes:[{label:'Ø 55 см',price:3890,detail:'Внешний диаметр 55 см, спальное место внутри бортика — 35 см.'},{label:'Ø 70 см',price:4890,detail:'Внешний диаметр 70 см, спальное место внутри бортика — 50 см.'}]},
-  {id:'bowl', name:'Миска «Волна»', pet:'Собакам и кошкам', activity:'eat', group:'Кормление', colors:['Ультрамарин','Коралл'],
-    description:'Глазурованная керамика с рельефным краем. Подойдёт для воды или корма.',
-    sizes:[{label:'500 мл',price:1590,detail:'Вместимость 500 мл, внешний диаметр 15 см.'},{label:'800 мл',price:1990,detail:'Вместимость 800 мл, внешний диаметр 18 см.'}]}
+  {
+    "id": "lead",
+    "name": "Поводок «Виток»",
+    "pet": "Собакам",
+    "activity": "walk",
+    "group": "Прогулка",
+    "colors": [
+      "Кобальт",
+      "Мандарин"
+    ],
+    "description": "Плетёный нейлоновый поводок с металлическим карабином и мягкой петлёй для руки.",
+    "sizes": [
+      {
+        "label": "1,8 м",
+        "price": 2490,
+        "detail": "Длина 1,8 м для городских прогулок."
+      },
+      {
+        "label": "3 м",
+        "price": 2890,
+        "detail": "Длина 3 м для прогулок с большим запасом свободы."
+      }
+    ]
+  },
+  {
+    "id": "toy",
+    "name": "Игрушка «Узел»",
+    "pet": "Собакам",
+    "activity": "play",
+    "group": "Игра",
+    "colors": [
+      "Лайм",
+      "Фиолет"
+    ],
+    "description": "Две петли для перетягивания и плотный центральный узел. Материал — плетёный хлопок.",
+    "sizes": [
+      {
+        "label": "24 см",
+        "price": 890,
+        "detail": "Длина от петли до петли — 24 см."
+      },
+      {
+        "label": "32 см",
+        "price": 1090,
+        "detail": "Длина от петли до петли — 32 см."
+      }
+    ]
+  },
+  {
+    "id": "bed",
+    "name": "Лежанка «Облако»",
+    "pet": "Собакам и кошкам",
+    "activity": "rest",
+    "group": "Сон",
+    "colors": [
+      "Сирень",
+      "Шалфей"
+    ],
+    "description": "Круглая вельветовая лежанка с мягким высоким бортиком. Сравните внутреннее место с тем, сколько занимает спящий питомец.",
+    "sizes": [
+      {
+        "label": "Ø 55 см",
+        "price": 3890,
+        "detail": "Внешний диаметр 55 см, спальное место внутри бортика — 35 см."
+      },
+      {
+        "label": "Ø 70 см",
+        "price": 4890,
+        "detail": "Внешний диаметр 70 см, спальное место внутри бортика — 50 см."
+      }
+    ]
+  },
+  {
+    "id": "bowl",
+    "name": "Миска «Волна»",
+    "pet": "Собакам и кошкам",
+    "activity": "eat",
+    "group": "Кормление",
+    "colors": [
+      "Ультрамарин",
+      "Коралл"
+    ],
+    "description": "Глазурованная керамика с рельефным краем. Подойдёт для воды или корма.",
+    "sizes": [
+      {
+        "label": "500 мл",
+        "price": 1590,
+        "detail": "Вместимость 500 мл, внешний диаметр 15 см."
+      },
+      {
+        "label": "800 мл",
+        "price": 1990,
+        "detail": "Вместимость 800 мл, внешний диаметр 18 см."
+      }
+    ]
+  },
+  {
+    "id": "bag",
+    "name": "Сумка «Маршрут»",
+    "pet": "Собакам",
+    "activity": "walk",
+    "group": "Прогулка",
+    "colors": [
+      "Мандарин"
+    ],
+    "description": "Поясная сумка для ключей, пакетиков и мелочей. Основное отделение закрывается на молнию, длина ремня регулируется.",
+    "sizes": [
+      {
+        "label": "1 л",
+        "price": 1890,
+        "detail": "Основное отделение 20 × 12 см, глубина 5 см. Ремень регулируется от 65 до 115 см."
+      }
+    ]
+  },
+  {
+    "id": "mouse",
+    "name": "Мышка «Шорох»",
+    "pet": "Кошкам",
+    "activity": "play",
+    "group": "Игра",
+    "colors": [
+      "Сирень"
+    ],
+    "description": "Лёгкая фетровая мышка с плетёным хвостом. Её удобно катнуть по полу или спрятать за угол коробки для игры в засаду.",
+    "sizes": [
+      {
+        "label": "8 см",
+        "price": 490,
+        "detail": "Длина корпуса 8 см, хвост 9 см. Уши из мягкого фетра."
+      }
+    ]
+  },
+  {
+    "id": "blanket",
+    "name": "Плед «Привал»",
+    "pet": "Собакам и кошкам",
+    "activity": "rest",
+    "group": "Сон",
+    "colors": [
+      "Шалфей"
+    ],
+    "description": "Мягкий флисовый плед с окантовкой. Постелите его на диван, на сиденье в машине или на пол в гостях.",
+    "sizes": [
+      {
+        "label": "80 × 60 см",
+        "price": 2190,
+        "detail": "В развороте 80 × 60 см. Подходит для небольшой лежанки или кресла."
+      }
+    ]
+  },
+  {
+    "id": "mat",
+    "name": "Коврик «Берег»",
+    "pet": "Собакам и кошкам",
+    "activity": "eat",
+    "group": "Кормление",
+    "colors": [
+      "Абрикос"
+    ],
+    "description": "Гибкий силиконовый коврик с невысоким бортиком. На него помещаются миски для корма и воды.",
+    "sizes": [
+      {
+        "label": "45 × 30 см",
+        "price": 990,
+        "detail": "Основание 45 × 30 см, бортик 1 см. Разместите миски внутри приподнятого края."
+      }
+    ]
+  }
 ];
-const kits = {walk:[0,1], home:[2,3]};
-const format = new Intl.NumberFormat('ru-RU', {style:'currency',currency:'RUB',maximumFractionDigits:0});
-const key = 'shum-pet-store:cart:v1';
-const cartModal = document.querySelector('#cart-modal'), productModal = document.querySelector('#product-modal');
-const cartContent = document.querySelector('#cart-content'), toast = document.querySelector('#toast');
-const $ = selector => document.querySelector(selector);
-let stage = 'bag', courier = false, toastTimer;
-let activeKit = 'walk', openedProduct = 0;
-const choices = products.map(()=>({color:0,size:0}));
-const skus = new Map();
+const kits={walk:[0,1],home:[2,3]};
+const $=selector=>document.querySelector(selector);
+const format=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0});
+const key='shum-pet-store:cart:v1';
+const cartModal=$('#cart-modal'),cartContent=$('#cart-content'),toast=$('#toast');
+let stage='bag',courier=false,toastTimer;
+let activeKit=new URLSearchParams(location.search).get('kit')==='home'?'home':'walk';
+let lastOptions=[];
+try {lastOptions=JSON.parse(sessionStorage.getItem('shum:options'))||[];} catch {}
+const choices=products.map((product,i)=>{
+  const value=lastOptions[i]||{};
+  return {color:product.colors[value.color] && Number.isInteger(value.color)?value.color:0,
+    size:product.sizes[value.size] && Number.isInteger(value.size)?value.size:0};
+});
+const skus=new Map();
 function variant(index, color, size) {
   const product = products[index], option = product.sizes[size];
   return {sku:color || size ? product.id+'-'+color+'-'+size : product.id, name:product.name,
@@ -65,12 +226,6 @@ function selectors(index,prefix) {
   return '<div class="variant-fields">' + [['color','Цвет',product.colors],['size','Размер',product.sizes.map(s=>s.label)]]
     .map(([field,label,options])=>`<label>${label}<select id="${prefix}-${index}-${field}" data-index="${index}" data-choice="${field}" aria-label="${label}, ${product.name}">${options.map((v,j)=>`<option value="${j}" ${choice[field]===j?'selected':''}>${v}</option>`).join('')}</select></label>`).join('') + '</div>';
 }
-function productDetail(index) {
-  openedProduct=index;
-  const item=selected(index),p=products[index];
-  $('#product-content').innerHTML=`<div class="product-layout"><img src="${item.image}" alt="${p.name}, ${item.color}"><div class="product-info"><div class="overline">${p.group}</div><h2 id="product-name">${p.name}</h2><p>${p.description}</p>${selectors(index,'detail')}<div class="spec-note">${item.detail}</div><strong>${format.format(item.price)}</strong><button class="cta" data-product-add>В корзину</button></div></div>`;
-  if (!productModal.open) productModal.showModal();
-}
 function renderKit() {
   const indices=kits[activeKit];
   document.querySelectorAll('[data-kit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kit===activeKit));
@@ -85,39 +240,61 @@ function renderKit() {
 }
 function syncCatalog(index) {
   const item=selected(index),card=document.querySelector('.product[data-index="'+index+'"]');
+  if (!card) return;
   const image=card.querySelector('img'); image.src=item.image;image.alt=item.name+', '+item.color;
   card.querySelector('.meta').textContent=item.color+' · '+item.size;
   card.querySelector('.buy strong').textContent=format.format(item.price);
 }
-function changeVariant(event) {
-  const select=event.target.closest('[data-choice]');
-  if (!select) return;
-  const id=select.id,index=Number(select.dataset.index);
-  choices[index][select.dataset.choice]=Number(select.value);
-  syncCatalog(index);renderKit();if(productModal.open) productDetail(index);
-  document.getElementById(id)?.focus({preventScroll:true});
+
+const kitPage=$('#kits'),productPage=$('[data-product]');
+function updateProduct() {
+  const index=Number(productPage.dataset.product),item=selected(index);
+  $('#pdp-photo').src=item.image;
+  $('#pdp-photo').alt=item.name+' · '+item.color;
+  $('#pdp-fit').textContent=item.detail;
+  $('#pdp-price').textContent=format.format(item.price);
 }
-$('#kits').addEventListener('change',changeVariant);
-productModal.addEventListener('change',changeVariant);
-document.querySelectorAll('[data-kit]').forEach(button=>button.addEventListener('click',()=>{activeKit=button.dataset.kit;renderKit();}));
-$('#add-kit').addEventListener('click',()=>{
-  const items=kits[activeKit].map(selected);
-  if(!addItems(items)) {$('#kit-error').textContent='Один из вариантов достиг лимита 99 штук. Измените количество в корзине.';return;}
-  showBag();cartModal.showModal();
+function changeOption(event) {
+  const select=event.target.closest('select[data-choice]');
+  if(!select)return;
+  const index=Number(select.dataset.index);
+  choices[index][select.dataset.choice]=Number(select.value);
+  try{sessionStorage.setItem('shum:options',JSON.stringify(choices));}catch{}
+  if(productPage) updateProduct();
+  if(kitPage){
+    const id=select.id;
+    renderKit();
+    document.getElementById(id)?.focus({preventScroll:true});
+  }
+}
+if(productPage) {
+  const index=Number(productPage.dataset.product);
+  $('#pdp-options').innerHTML=selectors(index,'detail');
+  productPage.addEventListener('change',changeOption);
+  $('#pdp-add').addEventListener('click',()=>{if(addItems([selected(index)])){showBag();cartModal.showModal();}else notify('В корзине уже 99 штук этого варианта');});
+  updateProduct();
+}
+if(kitPage) {
+  kitPage.addEventListener('change',changeOption);
+  document.querySelectorAll('[data-kit]').forEach(button=>button.addEventListener('click',()=>{activeKit=button.dataset.kit;renderKit();}));
+  $('#add-kit').addEventListener('click',()=>{
+    if(!addItems(kits[activeKit].map(selected))){$('#kit-error').textContent='В корзине уже 99 штук одного из вариантов.';return;}
+    showBag();cartModal.showModal();
+  });
+  renderKit();
+}
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-add]');
+  if(button)addOne(selected(Number(button.dataset.add)));
 });
-document.querySelector('.products').addEventListener('click',event=>{
-  const button=event.target.closest('button');if(!button) return;
-  if(button.hasAttribute('data-detail')) productDetail(Number(button.dataset.detail));
-  if(button.hasAttribute('data-add')) addOne(selected(Number(button.dataset.add)));
-});
-productModal.addEventListener('click',event=>{
-  if(event.target.closest('[data-product-add]')) {productModal.close();addOne(selected(openedProduct));}
-});
+products.forEach((_,i)=>syncCatalog(i));
+if($('#catalog')){
 function applyFilters(){
   const pet=$('[data-filter][aria-pressed=true]').dataset.filter;
   const activity=$('[data-activity][aria-pressed=true]').dataset.activity;
   let visible=0;
-  document.querySelectorAll('.product').forEach((card,index)=>{
+  document.querySelectorAll('.product').forEach(card=>{
+    const index=Number(card.dataset.index);
     const p=products[index], name=p.pet.toLowerCase();
     const matchesPet=pet==='0' || name.includes(pet==='1'?'собакам':'кошкам');
     card.hidden=!(matchesPet && (activity==='all' || activity===p.activity));if(!card.hidden) visible++;
@@ -127,14 +304,15 @@ function applyFilters(){
 function press(selector,active){document.querySelectorAll(selector).forEach(button=>button.setAttribute('aria-pressed',button===active));}
 for(const selector of ['[data-filter]','[data-activity]']){
   document.querySelectorAll(selector).forEach(button=>button.addEventListener('click',()=>{press(selector,button);applyFilters();
-    if (button.dataset.activity === "walk" || button.dataset.activity === "play") activeKit = "walk";
-    if (button.dataset.activity === "rest" || button.dataset.activity === "eat" || button.dataset.filter === "2") activeKit = "home";
-    renderKit();}));
+    }));
 }
 $('#reset-filters').addEventListener('click',()=>{
   press('[data-filter]',$('[data-filter="0"]'));press('[data-activity]',$('[data-activity="all"]'));applyFilters();
   $('[data-activity="all"]').focus();
 });
+
+  applyFilters();
+}
 function showBag() {
   stage='bag';
   if(!count()) {
@@ -186,14 +364,14 @@ cartContent.addEventListener('click', event => {
     return;
   }
   switch (button.dataset.action) {
-    case 'catalog': cartModal.close(); location.hash = 'catalog'; document.querySelector('[data-filter]').focus({ preventScroll: true }); break;
+    case 'catalog': cartModal.close(); location.href='catalog.html'; break;
     case 'checkout': showCheckout(); break;
     case 'bag': showBag(); cartContent.querySelector('button')?.focus(); break;
     case 'finish': finish(); break;
   }
 });
 document.querySelector('#cart-open').addEventListener('click', () => { showBag(); cartModal.showModal(); });
-for (const modal of [cartModal, productModal]) {
+for (const modal of [cartModal]) {
   modal.querySelector('.close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => {
     const rect = modal.getBoundingClientRect();
@@ -209,6 +387,9 @@ window.addEventListener('storage', event => {
   }
 });
 document.querySelector('#counter').textContent = count();
-products.forEach((_,index)=>syncCatalog(index));
-renderKit();
-applyFilters();
+
+window.addEventListener('pageshow',()=>{
+  cart=readCart();
+  $('#counter').textContent=count();
+  if(cartModal.open) showBag();
+});
