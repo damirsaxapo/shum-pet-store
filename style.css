@@ -8,3 +8,45 @@ dialog{background:var(--paper);color:var(--ink);border:0;max-height:92svh;overfl
 @media(max-width:850px){.head nav{gap:16px;font-size:.85rem}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.campaign h1{font-size:8.2vw}.campaign-wrap{min-height:420px}.portrait img{object-position:center}.sticker{left:0}.about-grid,.delivery{gap:5%}}
 @media(max-width:640px){.head{padding:12px 0}.head nav{display:none}.brand{font-size:1.65rem}.cart-button{padding:6px 11px}.campaign-wrap{display:flex;flex-direction:column;min-height:0;width:100%}.campaign-text{width:90%;padding:28px 0 22px}.campaign h1{font-size:clamp(3.9rem,12.6vw,5.3rem);margin:13px 0 12px}.campaign h1 br{display:none}.campaign h1 em:before{content:' '}.campaign-text p{font-size:.94rem;max-width:385px}.campaign .cta{margin-top:14px;padding:10px 18px}.overline{font-size:.68rem}.portrait{margin:0;height:clamp(230px,61vw,330px);overflow:hidden}.portrait img{mask-image:linear-gradient(180deg,transparent,black 10%);object-fit:cover;object-position:50% 34%}.sticker{width:78px;left:8%;bottom:12%}.ticker{padding:7px 0}.track{font-size:.8rem}.catalog-head{align-items:start;flex-direction:column;gap:15px;margin-bottom:20px}.products{gap:23px 12px}.photo{border-radius:6px}.photo span{top:7px;left:7px;font-size:.68rem;padding:3px 8px}.product h3{font-size:.98rem}.meta{margin-top:8px}.add{width:33px;height:33px}.buy{margin-top:5px}.about-grid,.delivery{grid-template-columns:1fr;gap:20px}.delivery h2 br{display:none}.delivery h2 br:after{content:' '}.delivery h2{max-width:380px}.story h2{margin-top:10px}footer .wrap{flex-wrap:wrap}footer .wrap>span{order:3;flex-basis:100%}.product-layout{grid-template-columns:1fr}.product-layout>img{height:225px}.product-info{padding:18px}.product-info h2{margin:6px 0 10px}#cart-modal{padding:19px}.toast{right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Catalog entry points and mix-and-match sets */
+.sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-actions {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.campaign .kit-cta {background:var(--ink);color:white}
+.campaign .secondary {background:transparent;color:var(--ink)}
+.activities {display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding-bottom:20px}
+.activities>span {font-weight:750;font-size:.9rem;margin-right:5px}
+.activities button,.kit-tabs button {padding:7px 14px;border-radius:24px;border:1px solid #a09ea3;background:transparent;font-size:.87rem;font-weight:650}
+.activities [aria-pressed=true] {background:var(--lime);border-color:var(--ink)}
+#no-products {padding:20px 0}
+.kit-section {background:#eeede6;padding-block:clamp(48px,5.4vw,90px);border-top:1px solid var(--edge)}
+.kit-heading {display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:27px}
+.kit-heading p {max-width:335px}
+.kit-layout {display:grid;grid-template-columns:1fr 1.04fr;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;overflow:hidden}
+.kit-preview {display:grid;place-items:center;background-color:#cbc7fa;background-image:radial-gradient(#8178b7 1px,transparent 1px);background-size:12px 12px;min-width:0;min-height:360px;overflow:hidden}
+#kit-scene {width:95%;display:flex;align-items:center;justify-content:center;padding:35px 8px}
+#kit-scene figure {background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;margin:0;width:51%;box-shadow:4px 5px 0 #49407145;padding:7px;transform:rotate(-9deg) translateY(-8%);position:relative}
+#kit-scene figure+figure {margin-left:-7%;transform:rotate(9deg) translateY(12%)}
+#kit-scene img {width:100%;aspect-ratio:1;object-fit:cover;display:block}
+#kit-scene figcaption {padding:7px 3px 2px;font-size:.82rem;font-weight:750}
+.kit-controls {padding:clamp(19px,2.5vw,42px);border-left:1.5px solid var(--ink);min-width:0}
+.kit-tabs {display:flex;gap:7px;margin-bottom:14px}
+.kit-tabs [aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+.kit-part {border-bottom:1px solid var(--edge);padding:15px 0}
+.part-title,.kit-footer {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.part-title h3 {font:650 clamp(.98rem,1.15vw,1.35rem)/1.35 Unbounded,Arial,sans-serif;letter-spacing:-.045em}
+.part-title strong {font-size:.9rem;white-space:nowrap}
+.variant-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+.variant-fields label {display:grid;gap:4px;font-size:.8rem;font-weight:650}
+.variant-fields select {font:600 .9rem Manrope,sans-serif;width:100%;min-width:0;border:1px solid #bcb9b1;background:#fffefb;color:var(--ink);padding:9px 6px;border-radius:6px}
+.kit-part small,.spec-note {color:#53505a;font-size:.84rem;line-height:1.4}
+.kit-footer {margin-top:18px;align-items:center}.kit-footer small,.kit-footer strong {display:block}.kit-footer strong {font-size:1.55rem;white-space:nowrap}.kit-footer .cta {margin:0;background:var(--lime);color:var(--ink)}
+#kit-error:empty {display:none}#kit-error {font-size:.85rem;margin-top:10px}
+.spec-note {background:#ecebf5;padding:10px;border-radius:6px;margin:12px 0}
+.product-layout>img {object-fit:contain;background:#f2f0eb}
+.line-info small {font-size:.79rem;color:#504e55}
+@media(max-width:850px){.kit-heading {align-items:start;flex-direction:column;gap:10px}.kit-heading p {max-width:450px}.kit-layout {grid-template-columns:.8fr 1fr}.kit-controls {padding:20px}.head nav {gap:11px}}
+@media(max-width:680px){.kit-layout {grid-template-columns:1fr}.kit-preview {min-height:0;height:240px}.kit-controls {border-left:0;border-top:1.5px solid var(--ink)}#kit-scene {max-width:350px}.activities>span {flex-basis:100%}.activities {gap:6px}.activities button {padding:6px 11px}.hero-actions {gap:6px}.campaign .hero-actions .cta {font-size:.86rem;padding:10px 13px}.kit-footer .cta {padding:11px 13px}.kit-footer strong {font-size:1.3rem}.kit-tabs button {font-size:.82rem}}
+@media(max-width:365px){.campaign .secondary .icon {display:none}.kit-controls {padding:14px}.part-title h3 {font-size:.9rem}.kit-preview {height:205px}.kit-footer {gap:6px}}
+.review-items{padding:0;list-style:none;font-size:.87rem}.review-items li{padding:8px 0;border-bottom:1px solid var(--edge)}
+@media(max-width:680px){#kit-scene{max-width:305px}.kit-preview{height:250px}}
