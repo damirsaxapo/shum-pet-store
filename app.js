@@ -220,24 +220,67 @@ function addItems(items){
   for (const item of items) cart[item.sku]=(cart[item.sku]||0)+1;
   persist(); return true;
 }
-function addOne(item){notify(addItems([item]) ? item.name+' · '+item.color+' — в корзине' : 'В корзине уже 99 штук этого варианта');}
+function addOne(item,trigger){const success=addItems([item]);if(success)flyToCart(item,trigger);notify(success ? item.name+' · '+item.color+' — в корзине' : 'В корзине уже 99 штук этого варианта');}
 function selectors(index,prefix) {
   const product=products[index], choice=choices[index];
   return '<div class="variant-fields">' + [['color','Цвет',product.colors],['size','Размер',product.sizes.map(s=>s.label)]]
     .map(([field,label,options])=>`<label>${label}<select id="${prefix}-${index}-${field}" data-index="${index}" data-choice="${field}" aria-label="${label}, ${product.name}">${options.map((v,j)=>`<option value="${j}" ${choice[field]===j?'selected':''}>${v}</option>`).join('')}</select></label>`).join('') + '</div>';
 }
+let inspectedSlot=-1;
+function setInspectedSlot(slot){
+  inspectedSlot=slot;
+  const scene=$('#kit-scene');
+  scene.dataset.focus=String(slot);
+  document.querySelectorAll('.kit-part').forEach((part,i)=>part.classList.toggle('part-focus',i===slot));
+  scene.querySelectorAll('.deck-card').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===slot)));
+  document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.slot)===slot)));
+}
 function renderKit() {
-  const indices=kits[activeKit];
+  const indices=kits[activeKit],scene=$('#kit-scene');
+  const firstRender = !scene.dataset.kit;
+  const switched=scene.dataset.kit!==activeKit;
   document.querySelectorAll('[data-kit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kit===activeKit));
-  $('#kit-scene').innerHTML=indices.map(index=>{
-    const item=selected(index);return `<figure><img loading="lazy" src="${item.image}" alt="${item.name}, ${item.color}"><figcaption>${item.color}</figcaption></figure>`;
-  }).join('');
+  if(switched){
+    inspectedSlot=-1;
+    scene.dataset.kit=activeKit;
+    scene.replaceChildren();
+    indices.forEach((index,slot)=>{
+      const card=document.createElement('button');
+      card.type='button';card.className='deck-card';
+      card.innerHTML='<img alt=""><b></b><small></small>';
+      card.addEventListener('click',()=>setInspectedSlot(inspectedSlot===slot?-1:slot));
+      scene.append(card);
+    });
+    const shortNames=indices.map(index=>products[index].name.split(' «')[0]);
+    const views=document.querySelector('.kit-views');
+    views.replaceChildren();
+    ['Вместе',...shortNames].forEach((name,i)=>{
+      const b=document.createElement('button');b.type='button';b.dataset.slot=String(i-1);b.textContent=name;
+      b.addEventListener('click',()=>setInspectedSlot(i-1));views.append(b);
+    });
+  }
+  indices.forEach((index,i)=>{
+    const card=scene.children[i],item=selected(index),image=card.querySelector('img');
+    const changed=image.getAttribute('src')!==item.image;
+    if(changed) image.src=item.image;
+    card.querySelector('b').textContent=item.name;
+    card.querySelector('small').textContent=item.color+' · '+item.size;
+    card.setAttribute('aria-label','Рассмотреть: '+item.name+', '+item.color+', '+item.size);
+    if(!firstRender && (switched||changed) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      image.getAnimations().forEach(a=>a.cancel());
+      image.animate([{transform:'translateX('+(i===0?'-13%':'13%')+') scale(.97)',opacity:.35},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
+    }
+  });
+
   $('#kit-parts').innerHTML=indices.map(index=>{
     const item=selected(index);return `<div class="kit-part"><div class="part-title"><h3>${item.name}</h3><strong>${format.format(item.price)}</strong></div>${selectors(index,'kit')}<small>${item.detail}</small></div>`;
   }).join('');
+  setInspectedSlot(inspectedSlot);
   $('#kit-total').textContent=format.format(indices.reduce((sum,index)=>sum+selected(index).price,0));
   $('#kit-error').textContent='';
 }
+
+
 function syncCatalog(index) {
   const item=selected(index),card=document.querySelector('.product[data-index="'+index+'"]');
   if (!card) return;
@@ -263,6 +306,7 @@ function changeOption(event) {
   if(productPage) updateProduct();
   if(kitPage){
     const id=select.id;
+    inspectedSlot=kits[activeKit].indexOf(index);
     renderKit();
     document.getElementById(id)?.focus({preventScroll:true});
   }
@@ -285,7 +329,7 @@ if(kitPage) {
 }
 document.addEventListener('click',event=>{
   const button=event.target.closest('[data-add]');
-  if(button)addOne(selected(Number(button.dataset.add)));
+  if(button)addOne(selected(Number(button.dataset.add)),button);
 });
 products.forEach((_,i)=>syncCatalog(i));
 if($('#catalog')){
@@ -311,6 +355,9 @@ $('#reset-filters').addEventListener('click',()=>{
   $('[data-activity="all"]').focus();
 });
 
+  const activityParam = new URLSearchParams(location.search).get('activity');
+  const requested = [...document.querySelectorAll('[data-activity]')].find(button=>button.dataset.activity===activityParam);
+  if(requested) press('[data-activity]',requested);
   applyFilters();
 }
 function showBag() {
@@ -393,3 +440,142 @@ window.addEventListener('pageshow',()=>{
   $('#counter').textContent=count();
   if(cartModal.open) showBag();
 });
+
+/* The lookbook switches only on direct user input. */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const merchandisingEase = 'cubic-bezier(.23,1,.32,1)';
+const looks = {
+  walk: {title:'Пора',em:'гулять!',copy:'Поводки, игрушки и сумки для длинных маршрутов и быстрых выходов во двор.',index:0},
+  home: {title:'Время',em:'дремать.',copy:'Мягкий вельвет, знакомая миска и место, где можно свернуться клубком после прогулки.',index:2}
+};
+const cover=document.querySelector('.shop-cover');
+if (cover) {
+  const title=document.querySelector('#cover-title');
+  const copy=document.querySelector('#cover-copy');
+  function chooseLook(key) {
+    if (cover.dataset.look===key || !looks[key]) return;
+    const look=looks[key], item=products[look.index];
+    cover.dataset.look=key;
+    cover.querySelectorAll('[data-cover-photo]').forEach(image=>image.classList.toggle('current',image.dataset.coverPhoto===key));
+    cover.querySelectorAll('[data-look-to]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lookTo===key)));
+    title.innerHTML=look.title+'<br><em>'+look.em+'</em>';
+    copy.textContent=look.copy;
+    const feature=cover.querySelector('.cover-product');
+    feature.href='product-'+item.id+'.html';
+    feature.querySelector('img').src='assets/'+item.id+'.webp';
+    feature.querySelector('b').textContent=item.name;
+    feature.querySelector('small').textContent='от '+format.format(item.sizes[0].price);
+    cover.querySelector('.kit-cta').href='kits.html?kit='+key;
+    if (!reducedMotion.matches) {
+      [title,copy].forEach((el,i)=>{
+        el.getAnimations().forEach(a=>a.cancel());
+        el.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,delay:i*35,easing:merchandisingEase,fill:'backwards'});
+      });
+    }
+  }
+  cover.querySelectorAll('[data-look-to]').forEach(b=>b.addEventListener('click',()=>chooseLook(b.dataset.lookTo)));
+  let startX=0,startY=0;
+  const photos=cover.querySelector('.cover-photos');
+  photos.addEventListener('touchstart',ev=>{startX=ev.touches[0].clientX;startY=ev.touches[0].clientY;},{passive:true});
+  photos.addEventListener('touchend',ev=>{
+    const touch=ev.changedTouches[0];
+    if(Math.abs(touch.clientX-startX)>55 && Math.abs(touch.clientY-startY)<35) chooseLook(cover.dataset.look==='walk'?'home':'walk');
+  },{passive:true});
+}
+const swatchColors={'Кобальт':'#283eb9','Мандарин':'#ef7129','Лайм':'#cade38','Фиолет':'#793eb4','Сирень':'#a183bc','Шалфей':'#7c937c','Ультрамарин':'#293eac','Коралл':'#d76757'};
+function mountSwatches() {
+  document.querySelectorAll('.product[data-index]').forEach(card=>{
+    const index=Number(card.dataset.index),p=products[index];
+    if (p.colors.length<2) return;
+    const group=document.createElement('div');
+    group.className='quick-colors';group.setAttribute('role','group');group.setAttribute('aria-label','Цвет '+p.name);
+    p.colors.forEach((name,number)=>{
+      const b=document.createElement('button');
+      b.type='button';b.title=name;b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(choices[index].color===number));
+      b.style.setProperty('--chip',swatchColors[name]||'gray');
+      b.addEventListener('click',()=>{
+        if(choices[index].color===number) return;
+        choices[index].color=number;
+        try{sessionStorage.setItem('shum:options',JSON.stringify(choices));}catch{}
+        syncCatalog(index);
+        group.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button===b)));
+        const img=card.querySelector('.photo img');
+        if(!reducedMotion.matches) img.animate([{opacity:.25},{opacity:1}],{duration:180,easing:merchandisingEase});
+      });
+      group.append(b);
+    });
+    card.append(group);
+  });
+}
+mountSwatches();
+const zoomButton=document.querySelector('.detail-zoom');
+if(zoomButton){
+  const media=zoomButton.closest('.pdp-media'),photo=document.querySelector('#pdp-photo');
+  function zoom(enabled) {
+    media.classList.toggle('zoomed',enabled);zoomButton.setAttribute('aria-pressed',String(enabled));
+    zoomButton.textContent=enabled?'Общий вид':'Увеличить';
+    zoomButton.setAttribute('aria-label',enabled?'Вернуть общий вид':'Увеличить фотографию');
+  }
+
+  const productScenes = [
+    ['play','Собака с кобальтовым поводком и игрушкой цвета лайм на прогулке'],
+    ['play','Игра с хлопковым канатом на прогулке'],
+    ['rest','Кошка в сиреневой вельветовой лежанке'],
+    ['feeding','Кобальтовая миска на силиконовом коврике'],
+    ['picnic','Оранжевая поясная сумка рядом с собакой на пледе'],
+    ['rest','Кошка тянется к фетровой мышке'],
+    ['picnic','Собака отдыхает на зелёном флисовом пледе'],
+    ['feeding','Миска на абрикосовом коврике с бортиком']
+  ];
+  const index=Number(productPage.dataset.product);
+  const [scene,sceneAlt]=productScenes[index];
+  const viewButtons=media.querySelectorAll('[data-pdp-view]');
+  let viewVersion=0;
+  async function setView(mode) {
+    const version=++viewVersion;
+    const item=selected(index);
+    const path=mode==='scene'?'assets/scene-'+scene+'.webp':item.image;
+    const alt=mode==='scene'?sceneAlt:item.name+' · '+item.color;
+    zoom(false);
+    viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pdpView===mode)));
+    if(photo.getAttribute('src')===path)return;
+    const next=new Image();next.src=path;
+    try{await next.decode();}catch{return;}
+    if(version!==viewVersion)return;
+    photo.src=path;photo.alt=alt;
+    if(!reducedMotion.matches){
+      photo.getAnimations().forEach(a=>a.cancel());
+      photo.animate([{opacity:.55,transform:'scale(1.02)'},{opacity:1,transform:'none'}],{duration:260,easing:merchandisingEase});
+    }
+  }
+  viewButtons.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.pdpView)));
+  productPage.addEventListener('change',ev=>{if(ev.target.matches('[data-choice]'))setView('studio');});
+
+
+  zoomButton.addEventListener('click',()=>zoom(!media.classList.contains('zoomed')));
+  photo.addEventListener('click',event=>{
+    const box=media.getBoundingClientRect();
+    media.style.setProperty('--zoom-point',((event.clientX-box.left)/box.width*100)+'% '+((event.clientY-box.top)/box.height*100)+'%');
+    zoom(!media.classList.contains('zoomed'));
+  });
+  media.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||!media.classList.contains('zoomed'))return;
+    const box=media.getBoundingClientRect();
+    media.style.setProperty('--zoom-point',((event.clientX-box.left)/box.width*100)+'% '+((event.clientY-box.top)/box.height*100)+'%');
+  });
+}
+function flyToCart(index,trigger){
+  if(reducedMotion.matches||document.visibilityState!=='visible')return;
+  const target=document.querySelector('#cart-open').getBoundingClientRect();
+  if(target.bottom<=0 || target.top>=innerHeight)return;
+  const image=trigger.closest('.product')?.querySelector('.photo img');
+  if(!image)return;
+  const rect=image.getBoundingClientRect(),width=Math.min(64,rect.width/2);
+  const x=rect.left+rect.width/2-width/2,y=rect.top+rect.height/2-width/2;
+  const fly=image.cloneNode();fly.alt='';fly.className='cart-fly';fly.setAttribute('aria-hidden','true');
+  Object.assign(fly.style,{left:x+'px',top:y+'px',width:width+'px',height:width+'px'});
+  document.body.append(fly);
+  const dx=target.left+target.width/2-x-width/2,dy=target.top+target.height/2-y-width/2;
+  const movement=fly.animate([{transform:'scale(1)',opacity:.95},{transform:'translate('+dx+'px,'+dy+'px) scale(.24)',opacity:0}],{duration:360,easing:merchandisingEase});
+  movement.onfinish=movement.oncancel=()=>fly.remove();
+}
